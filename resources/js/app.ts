@@ -14,6 +14,32 @@ declare global {
 
 const appName = import.meta.env.VITE_APP_NAME || 'Ring Back Tone';
 
+const gaMeasurementId = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
+const smsConversionSendTo = import.meta.env.VITE_GOOGLE_ADS_SMS_CONVERSION as string | undefined;
+
+// Track page views on every Inertia page navigation
+router.on('finish', () => {
+    if (typeof window.gtag === 'function' && gaMeasurementId) {
+        window.gtag('config', gaMeasurementId, {
+            page_path: window.location.pathname,
+        });
+    }
+});
+
+// Track Google Ads conversion when clicking sms:1717 links
+document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const smsLink = target?.closest('a[href^="sms:1717"]');
+
+    if (!smsLink || typeof window.gtag !== 'function' || !smsConversionSendTo) {
+        return;
+    }
+
+    window.gtag('event', 'conversion', {
+        send_to: smsConversionSendTo,
+    });
+});
+
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     layout: (name) => {
@@ -31,15 +57,6 @@ void createInertiaApp({
     progress: {
         color: '#4B5563',
     },
-});
-
-// Track page views on every Inertia page navigation
-router.on('finish', () => {
-    if (typeof window.gtag === 'function') {
-        window.gtag('config', 'G-NMR1ZXE89T', {
-            page_path: window.location.pathname,
-        });
-    }
 });
 
 // This will set light / dark mode on page load...

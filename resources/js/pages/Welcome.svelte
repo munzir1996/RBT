@@ -35,7 +35,7 @@
             instructions: 'الخدمة متوفرة على شبكة زين السودان...',
             price: 1184,
             currency: "جنية سوداني شاملة القيمة المضافة",
-            duration: 'لمدة 60 يومًا',
+            duration: 'للشهر',
         },
     }: { songs?: Song[]; service?: Service } = $props();
 
@@ -200,12 +200,12 @@
             </div>
 
             <div class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-white/10 pt-6 text-sm text-slate-300">
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-baseline gap-1.5">
+                    <span class="font-semibold text-white">رسوم الاشتراك:</span>
+                    <bdi class="font-extrabold tabular-nums text-white">{service.price}</bdi>
                     <span>{service.currency}</span>
-                    <strong class="text-white">{service.price}</strong>
-                    <span class="font-semibold text-white">:رسوم الاشتراك</span>
                 </div>
-                <span class="hidden text-white/25 sm:inline">•</span>
+                <span class="hidden text-white/25 sm:inline" aria-hidden="true">•</span>
                 <span>{service.duration}</span>
             </div>
         </section>
@@ -407,6 +407,7 @@
 
         <footer class="mt-12 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between">
             <p>Ring Back Tone — اجعل كل اتصال يعبر عن شخصيتك</p>
+            <p>للاستفسار او الدعم الفني الرجاء التواصل مع البريد الالكتروني : <a href="mailto:support@rbt.mobi" class="font-bold text-indigo-600 hover:text-indigo-500 dark:text-indigo-300" dir="ltr">support@rbt.mobi</a></p>
             <a href="#top" class="font-bold text-indigo-600 hover:text-indigo-500 dark:text-indigo-300">العودة إلى الأعلى ↑</a>
         </footer>
     </main>
