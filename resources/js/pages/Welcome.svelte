@@ -34,7 +34,7 @@
                 'خدمة Ring Back Tone (RBT) تمنحك الفرصة لاستبدال نغمة الرنين التقليدية بمقطع صوتي أو أغنية مميزة يستمع إليها المتصلون بك قبل الرد...',
             instructions: 'الخدمة متوفرة على شبكة زين السودان...',
             price: 1184,
-            currency: "جنية سوداني شاملة القيمة المضافة",
+            currency: 'جنية سوداني شاملة القيمة المضافة',
             duration: 'للشهر',
         },
     }: { songs?: Song[]; service?: Service } = $props();
@@ -129,7 +129,7 @@
                         href={toUrl(dashboardIndex())}
                         class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700 dark:border-white/15 dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:text-indigo-300"
                     >
-                       Ring Back Tone Dashboard
+                        Ring Back Tone Dashboard
                     </Link>
                 {:else}
                     <!-- <Link
@@ -313,9 +313,6 @@
                                 <th scope="col" class="px-5 py-4">اسم الأغنية</th>
                                 <th scope="col" class="px-5 py-4">رقم الأغنية</th>
                                 <th scope="col" class="px-5 py-4">الاستماع</th>
-                                <!-- <th scope="col" class="px-5 py-4">مزود الخدمة</th> -->
-                                <!-- <th scope="col" class="px-5 py-4">طريقة الاشتراك اليدوي</th> -->
-                                <!-- <th scope="col" class="px-5 py-4">الحالة</th> -->
                                 <th scope="col" class="px-5 py-4">الاشتراك السريع</th>
                             </tr>
                         </thead>
@@ -352,21 +349,6 @@
                                             {/if}
                                         </button>
                                     </td>
-                                    <!-- <td class="whitespace-nowrap px-5 py-4 text-slate-600 dark:text-slate-300">{song.sim.name}</td> -->
-                                    <!-- <td class="px-5 py-4 text-slate-500 dark:text-slate-400">{song.subscription_detail || '—'}</td> -->
-                                    <!-- <td class="px-5 py-4">
-                                        {#if song.is_active}
-                                            <span class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
-                                                <span class="size-1.5 rounded-full bg-emerald-500"></span>
-                                                متاح
-                                            </span>
-                                        {:else}
-                                            <span class="inline-flex items-center gap-2 rounded-full bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">
-                                                <span class="size-1.5 rounded-full bg-rose-500"></span>
-                                                غير متاح
-                                            </span>
-                                        {/if}
-                                    </td> -->
                                     <td class="px-5 py-4">
                                         {#if song.is_active && song.fast_subscription}
                                             <a
@@ -382,7 +364,7 @@
                                 </tr>
                             {:else}
                                 <tr>
-                                    <td colspan="8" class="px-6 py-16 text-center">
+                                    <td colspan="5" class="px-6 py-16 text-center">
                                         <div class="mx-auto flex size-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-300">
                                             <svg viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13" />
